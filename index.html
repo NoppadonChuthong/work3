@@ -1,0 +1,318 @@
+:root{
+    --primary:#a855f7;
+    --secondary:#c084fc;
+    --card:rgba(15,10,35,.75);
+    --card-border:rgba(168,85,247,.25);
+    --text:#ffffff;
+    --shadow:0 0 25px rgba(168,85,247,.25);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    padding:20px;
+    color:var(--text);
+
+    /* Black Hole Background */
+    background:
+        radial-gradient(
+            circle at center,
+            #000000 0%,
+            #05010d 18%,
+            #1a0938 35%,
+            #4c1d95 55%,
+            #140824 75%,
+            #05010d 100%
+        );
+
+    overflow-x:hidden;
+    position:relative;
+}
+
+/* ดาว */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background-image:
+        radial-gradient(white 1px,transparent 1px),
+        radial-gradient(#c084fc 1px,transparent 1px);
+
+    background-size:
+        60px 60px,
+        120px 120px;
+
+    opacity:.25;
+
+    pointer-events:none;
+}
+
+/* วงแหวน Black Hole */
+body::after{
+    content:"";
+
+    position:fixed;
+
+    width:800px;
+    height:800px;
+
+    top:-250px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        #000 20%,
+        rgba(168,85,247,.2) 35%,
+        rgba(192,132,252,.5) 45%,
+        rgba(168,85,247,.15) 60%,
+        transparent 70%
+    );
+
+    filter:blur(20px);
+
+    pointer-events:none;
+}
+
+/* Header */
+header{
+    background:rgba(15,10,35,.8);
+    backdrop-filter:blur(20px);
+
+    border:1px solid var(--card-border);
+
+    border-radius:25px;
+
+    padding:20px;
+
+    margin-bottom:20px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:var(--shadow);
+}
+
+header h1{
+    color:#e9d5ff;
+    text-shadow:0 0 15px #a855f7;
+}
+
+/* Dashboard */
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:var(--card);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid var(--card-border);
+
+    border-radius:20px;
+
+    padding:20px;
+
+    text-align:center;
+
+    box-shadow:var(--shadow);
+
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card p{
+    font-size:2rem;
+    color:#d8b4fe;
+}
+
+/* Form */
+.form-box,
+.filter-box{
+    background:var(--card);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid var(--card-border);
+
+    border-radius:25px;
+
+    padding:20px;
+
+    margin-bottom:20px;
+
+    display:grid;
+    gap:10px;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(180px,1fr));
+
+    box-shadow:var(--shadow);
+}
+
+/* Inputs */
+input,
+select{
+    background:rgba(0,0,0,.3);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    color:white;
+
+    padding:12px;
+
+    border-radius:12px;
+}
+
+input::placeholder{
+    color:#c4b5fd;
+}
+
+/* Buttons */
+.btn{
+    background:
+    linear-gradient(
+        135deg,
+        #7e22ce,
+        #a855f7
+    );
+
+    color:white;
+
+    border:none;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    font-weight:bold;
+
+    box-shadow:
+    0 0 20px rgba(168,85,247,.4);
+
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 0 30px rgba(168,85,247,.8);
+}
+
+/* Task List */
+#taskList{
+    display:grid;
+    gap:15px;
+    margin-top:20px;
+}
+
+.task{
+    background:var(--card);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid var(--card-border);
+
+    border-radius:20px;
+
+    padding:20px;
+
+    box-shadow:var(--shadow);
+}
+
+.task-header{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.task h3{
+    color:#f3e8ff;
+}
+
+/* Priority */
+.priority{
+    padding:6px 14px;
+    border-radius:999px;
+    color:white;
+    font-size:14px;
+}
+
+.high{
+    background:#ef4444;
+}
+
+.medium{
+    background:#f59e0b;
+}
+
+.low{
+    background:#22c55e;
+}
+
+/* Action Buttons */
+.actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+.edit{
+    background:#7c3aed;
+    color:white;
+    padding:10px 14px;
+    border-radius:10px;
+}
+
+.delete{
+    background:#dc2626;
+    color:white;
+    padding:10px 14px;
+    border-radius:10px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#0f061d;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#7e22ce;
+    border-radius:20px;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+}
